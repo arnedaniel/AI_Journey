@@ -14,6 +14,7 @@ Features that came after the course, and what I actually do with them. A feature
 - A group vote for a presentation: everyone clicks, everyone sees the result
 - A memory palace for my lectures: illustrated rooms, clickable objects, flashcards behind them
 - Images served as separate files, so the page stays small and updates are quick
+- Installed as a desktop app: the memory palace opens in its own window, like any program
 - Lesson learned: a fix that only exists locally does not exist for the reader
 
 ## <a name="leaf-2"><img src="../../assets/leaves/leaf-2.svg" width="16" alt=""></a> &nbsp;Claude Docs
@@ -30,6 +31,10 @@ Features that came after the course, and what I actually do with them. A feature
 - The laptop joins the session running on my desktop
 - Files, tools and browser stay in one place, nothing to sync
 
-## <a name="leaf-4"><img src="../../assets/leaves/leaf-end.svg" width="16" alt=""></a> &nbsp;Next to try
+## <a name="leaf-4"><img src="../../assets/leaves/leaf-4.svg" width="16" alt=""></a> &nbsp;Subagents
 
-- **Subagents**: long checks running beside me instead of blocking my session
+*In use since December 2026*
+
+- Three agents read the changelog, the release notes and the news in parallel, one report each
+- My session stayed free while they read; I only got the summaries
+- Next: long checks, like flashcards against their pictures, running beside me instead of blocking my session
