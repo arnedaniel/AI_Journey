@@ -2,16 +2,34 @@
 
 # After the Course
 
-The course closed on 3 September 2026. Claude kept shipping after that, and I kept using it every day, but mostly the way the course taught me. This page is where I catch up: a new feature lands here only once I have actually used it in my own work, with what it did for me and where it got in the way. Reading release notes does not count. Newest entries at the top.
+Features that came after the course, and what I actually do with them. A feature only gets a section once I have used it in my own work.
 
 ---
 
-## 2026-12-01 (Tue) · Looking back: what I picked up since the course
+## <a name="leaf-1"><img src="../../assets/leaves/leaf-1.svg" width="16" alt=""></a> &nbsp;Artifacts
 
-- **Why this page now**: I noticed I barely use features that arrived after the course. Most of my sessions still run on what I learned in it, which is probably costing me. Starting with what I already use, then adding each new feature the day it earns its place.
-- **Artifacts, since September**: My study pages live as published Artifacts and I read them on my phone through the link. The first lesson came early: a fix that only exists in the local file does not exist for the reader. Every change to study material now goes all the way to the published page before it counts as done.
-- **Artifacts with shared data, since 29 October**: For a group presentation I needed the group to pick topics. Instead of pasting options into a team chat, the page got a real vote: everyone clicks, the counts and names update for everyone. Tested with a second account: anyone with a Claude account can vote through the link, without one they can only read.
-- **Artifacts with files, since 18 November**: My memory-palace page for this semester's lectures, one illustrated room per topic with clickable objects that open the flashcards, outgrew the page size limit once the images were embedded. Serving the images as separate files next to the page fixed it: the page dropped to well under a megabyte, and an update only sends the images that changed.
-- **Claude Docs, since 9 October**: My semester plan is a living document with a tracker instead of a Markdown file I would never open. I give updates by voice and they land in the plan.
-- **Remote Control, since 22 September**: The laptop connects to the session running on my desktop instead of holding its own copy of everything. Files, tools and browser all stay in one place, and nothing has to be synced.
-- **Open**: Subagents for work that can run beside me. Today a full check of every flashcard against its picture ran in my main session while I was trying to study; that is exactly the kind of job to hand off.
+*In use since September 2026*
+
+- Study pages published as Artifacts, read on my phone through the link
+- A group vote for a presentation: everyone clicks, everyone sees the result
+- A memory palace for my lectures: illustrated rooms, clickable objects, flashcards behind them
+- Images served as separate files, so the page stays small and updates are quick
+- Lesson learned: a fix that only exists locally does not exist for the reader
+
+## <a name="leaf-2"><img src="../../assets/leaves/leaf-2.svg" width="16" alt=""></a> &nbsp;Claude Docs
+
+*In use since October 2026*
+
+- My semester plan as a living document with a progress tracker
+- Updates by voice, they land straight in the plan
+
+## <a name="leaf-3"><img src="../../assets/leaves/leaf-3.svg" width="16" alt=""></a> &nbsp;Remote Control
+
+*In use since September 2026*
+
+- The laptop joins the session running on my desktop
+- Files, tools and browser stay in one place, nothing to sync
+
+## <a name="leaf-4"><img src="../../assets/leaves/leaf-end.svg" width="16" alt=""></a> &nbsp;Next to try
+
+- **Subagents**: long checks running beside me instead of blocking my session
