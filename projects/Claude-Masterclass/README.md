@@ -55,4 +55,5 @@ actually watched: **158 of 158**.
 
 [`progress.md`](./progress.md): dated entries of what I watched and what I took from it<br>
 [`study-plan.md`](./study-plan.md): what was planned, what happened, and what I would plan differently<br>
+[`after-course.md`](./after-course.md): the features that came after the course, once I have actually used them<br>
 [`certificate.png`](./certificate.png): the completion certificate, shown above
