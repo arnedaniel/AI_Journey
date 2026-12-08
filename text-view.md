@@ -28,7 +28,10 @@ Finished 27 November 2026: passed the CLF-C02
 **AI Ticket System with RAG Chatbot**: my university project, a ticket system whose bot answers from a company's own documents.<br>
 Running since 27 November 2026: the code sits in a private repository for now
 
-Three more are queued and not started yet: they are listed, with the reasoning, on the [projects page](projects/).
+**[n8n](projects/n8n/)**: workflow automation, learned by building a pace tracker that plans deadlines around the pace I can keep.<br>
+Running since 8 December 2026: step 2 of 5
+
+Two agent frameworks are queued and not started yet: they are listed, with the reasoning, on the [projects page](projects/).
 
 ### <a name="leaf-2"><img src="assets/leaves/leaf-2.svg" width="16" alt=""></a> &nbsp;What I'm learning
 

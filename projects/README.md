@@ -11,6 +11,9 @@ Each project gets its own folder here, with the same three files: a `README.md` 
 **AI Ticket System with RAG Chatbot**: my university project, a ticket system for companies, built with a fellow student in a Docker seminar. A company uploads its own documents, the bot answers questions from them, and when it cannot help, the chat becomes a prefilled ticket. Planned on AWS Bedrock, so the two AWS certifications go straight to work.<br>
 Running since 27 November 2026. The code sits in the seminar's own repository, which is private for now, so there is no folder here yet; it gets one with its first entry.
 
+**[n8n](n8n/)**: workflow automation, learned by building a pace tracker: items I tick off, deadlines recalculated from a pace I set myself, a report every morning. Local in Docker first, then on AWS.<br>
+Running since 8 December 2026. Currently in step 2 of 5, the first workflow.
+
 ### <a name="leaf-2"><img src="../assets/leaves/leaf-2.svg" width="16" alt=""></a> &nbsp;Finished
 
 **[AWS-Cloud-Practitioner](AWS-Cloud-Practitioner/)**: the broad AWS foundation, studied from one Anki deck alongside the semester.<br>
@@ -26,7 +29,6 @@ All 158 of 158 lessons done. Sat here briefly on 30 August for the 132 planned l
 
 Not started, and deliberately not folders yet: a folder gets created on the day the work does. They are here in the order I expect to reach them, and each is here for a different reason:
 
-**n8n**: workflow automation. Triggers, schedules and moving data between services: the plumbing an agent sits inside, not an agent framework. Early, because it is the easiest to see working.<br>
 **LangGraph**: agent control flow written as a graph. State that survives a step, loops that may run again, and a defined place to stop and ask a human.<br>
 **AutoGen or CrewAI**: role-based agent teams. Both answer the same question in a different dialect, so this is one choice to make, not two projects. Last, because it only makes sense once a single agent reliably does.
 
