@@ -33,9 +33,10 @@ AI_Journey/
 │   │   ├── study-plan.md     where it is going
 │   │   ├── progress.md       dated entries, newest first
 │   │   └── certificate.png   the proof, once it is earned
-│   ├── AWS-Cloud-Practitioner/  the same files, certificate still to come
-│   └── Claude-Masterclass/   the same four files
+│   ├── AWS-Cloud-Practitioner/  the same four files
+│   ├── Claude-Masterclass/   the same four, plus after-course.md: what I use since
+│   └── n8n/                  the first three, plus setup.md: every command explained
 └── assets/                   the tree, the page headers, the heading leaves and the goal charts, all self-hosted
 ```
 
-Every project gets its own folder with the same files, created on the day the work starts.
+Every project gets its own folder, created on the day the work starts. The base is always the same three files; a certificate joins once one is earned, and a project gets an extra page where it needs one.
