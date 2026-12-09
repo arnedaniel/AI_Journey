@@ -6,6 +6,34 @@ A running log of learning n8n by building a pace tracker. Newest entries at the 
 
 ---
 
+## 2026-12-09 (Wed) · Step 2 begins: the data model
+
+- **Learned how n8n thinks.** A workflow is a chain of nodes. A trigger starts it (a form, a schedule, a webhook), every node after that does one step. Nothing in it is AI unless I add an AI node on purpose.
+- **Decided what one row is.** Not one row per chapter but one per smallest unit I can finish in a day: one room of my memory palace, one recorded lecture. A chapter is only a group, so the tracker can count "7 rooms, 3 done today, 4 to go".
+- **Picked the columns:** key, subject, chapter, unit type, number, title, size (stations of a room or minutes of a video), deadline, done, done on. Size matters because a room with ten stations is more work than one with three.
+- **Built the start file** with 98 rows: 72 rooms from three lectures and 26 recorded statistics lectures. The first chapter is already marked done, with the dates taken from the diary inside my palace app, so nothing was typed from memory.
+- **Activated the free license key** that came by mail after registering. It unlocks a few extra features of the Community Edition and stays tied to this instance; the menu entry hides in newer versions, the page is `/settings/usage`.
+- **Hit the first import error:** `id` is a reserved column, n8n numbers every row itself. Renamed mine to `kennung` (German for key); it still matches the room ids in the palace diary.
+- **Learned that a data table grows.** New columns and new rows can be added at any time, so the next subject is an import, not a rebuild.
+
+- **Imported the file into a data table** called `aufgaben` and set the column types: numbers, dates, a yes/no column for done. Dates come back in UTC, so a deadline on the 13th shows as 23:00 on the 12th; that is the same moment in Berlin.
+- **Built the first two pages of the tick-off form.** Page one asks for the subject. A data table node then fetches the units of that subject that are still open; it needs *all conditions* to match, not *any*, and a yes/no column takes *is false* instead of *equals*. Page two is built from those rows with an expression, so it always lists exactly what is left, 26 rooms for the first test.
+- **Learned "execute once".** A node runs once per incoming row by default; with 26 rows the form page would have been built 26 times.
+
+- **Closed the loop.** A *Split Out* node turns the list of ticked boxes into one item each, an *Update row(s)* node finds the row by its key (cut out of the label with `.split(" · ")[0]`) and sets done plus today's date, and a closing page says how many units were ticked. First test: one room ticked, one row changed. Lesson from a slip on the way: the key belongs in the *conditions*, not in *values to update*, and empty fields there can wipe a column.
+
+- **Published the workflow as `v1 Abhaken`** and added a fifth subject. Its rooms do not exist yet, so it went in as one row per chapter with the number of flashcards as size; a second CSV import appended the 7 rows to the existing table, 105 units in total. When its rooms are built, the chapter rows get swapped for room rows.
+
+- **Built the receiving end of the diary bridge,** a second workflow called `Tagebuch-Sync`: a webhook takes a list of finished rooms, *Split Out* turns it into one item per room, and *Update row(s)* ticks a row only if it is still open. Sending the same list twice changes nothing, so the sender needs no memory of what it sent before. First test with the five rooms that were already done: nothing changed, as intended.
+- **Debugged a silent zero.** Split Out ran green but passed on nothing. The field name had a full stop at the end, copied along from the instructions. A wrong field name gives no error, just zero items, so the item counts on the canvas are the first thing to check.
+
+- **Planned a start-up task, found it could not work.** The diary lives in a Claude artifact, and only the Claude app session can read it; Claude Code run headless from a scheduled task does not get that tool. Tested before building anything, so nothing had to be torn down.
+- **Built the sender the other way round:** a session-start hook checks once a day whether the diary was synced. If not, Claude reads the diary in that session and hands it to a small Python script, which keeps only first completions, sends them to the published webhook and stamps the date only on success. First real run: 5 rooms sent, HTTP 200, nothing changed in the table, stamp set. Before publishing the same run gave a 404, and the stamp stayed empty, as it should.
+- **Tested it in a fresh session.** Removed the stamp, opened a new Claude session, typed one word. The session read the diary on its own, sent 5 rooms, got HTTP 200 and set the stamp. Checked by the stamp and the script's output, not by what the session said about itself.
+- **Learned test URL versus production URL.** `/webhook-test/` only listens while the editor waits; `/webhook/` works after publishing.
+
+**Next up:** step 3, pace and deadlines.
+
 ## 2026-12-08 (Tue) · Start
 
 - **Why now.** Reporting by hand what I finished and what I did not got old. I want a tool that tracks it and adjusts deadlines to a pace I set myself, and n8n was next in the queue anyway.
