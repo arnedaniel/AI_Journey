@@ -11,8 +11,8 @@ No course and no exam. The plan is the tool itself, built in five steps, each on
 **1. Local setup**: Docker images, containers, volumes and ports; the n8n editor<br>
 **2. Tick off items**: the form trigger, storing data inside n8n, the first real workflow<br>
 **3. Pace and deadlines**: expressions and a code node; the logic lives in one small calculation<br>
-**4. Morning report**: the schedule trigger and sending email<br>
-**5. Move to AWS**: an EC2 instance, a security group, Docker on Linux, HTTPS, and keeping a server private
+**4. Day plan**: a webhook that answers with data, and a script that writes the plan into my planner app<br>
+**5. Server, when needed**: an EC2 instance, a security group, Docker on Linux, HTTPS, and keeping a server private. On hold until a workflow needs to run while my PC is off
 
 ### <a name="leaf-2"><img src="../../assets/leaves/leaf-2.svg" width="16" alt=""></a> &nbsp;The rule the tracker follows
 

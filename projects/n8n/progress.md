@@ -32,7 +32,27 @@ A running log of learning n8n by building a pace tracker. Newest entries at the 
 - **Tested it in a fresh session.** Removed the stamp, opened a new Claude session, typed one word. The session read the diary on its own, sent 5 rooms, got HTTP 200 and set the stamp. Checked by the stamp and the script's output, not by what the session said about itself.
 - **Learned test URL versus production URL.** `/webhook-test/` only listens while the editor waits; `/webhook/` works after publishing.
 
-**Next up:** step 3, pace and deadlines.
+## 2026-12-10 (Thu) · Step 3: pace and deadlines
+
+- **Measured the pace instead of asking for it.** A new workflow `Tempo` reads all 105 rows and counts what was finished in the last seven days. Asking "how fast are you?" gets a hopeful number; the table already knows.
+- **Three nodes:** manual trigger, `Get row(s)` with Return All, and one Code node. The Code node groups by subject and deadline and returns one item per group: open units, days left, units needed per day, actual units per day, a finish date at that pace, a traffic light and the next open unit.
+- **Dates again.** The table stores dates in UTC, so a deadline of 13 December can come back as 12 December 23:00. The code turns every date into a Berlin calendar day before comparing.
+- **First run:** 6 groups. The subject with the nearest deadline shows "too slow": 21 open rooms, 3 days left, 7 needed per day, 0 first passes in the last week. Reviews are not counted, only first passes. Exactly the warning this step was built for.
+- **Checked the result outside the editor:** read the run from n8n's own execution log instead of relying on a screenshot.
+
+- **Added the day plan.** A second Code node turns the pace into a plan: a daily budget of five units, subjects with the nearest deadline first, never more per subject than I realistically manage, and a reserve for tomorrow in case a day goes well. If a deadline cannot be met at a realistic pace, the plan says so and gives the date it would be met instead.
+- **One workflow, two triggers.** The manual trigger stays for testing; a GET webhook answers with the plan as JSON. With two triggers the editor waits for the test URL, so I called it from the terminal.
+
+## 2026-12-10 (Thu) · Step 4: the plan lands in my planner
+
+- **Changed the plan for step 4.** Instead of a morning mail, the plan goes straight into the planner app I already use on PC and phone. Nothing new to check.
+- **The planner has no API, but its desktop app keeps a local synced database.** Writing to it the way the app itself does (soft delete, its own upload queue) worked: the server accepted every change. Tested on a copy first, backed up before touching the real one.
+- **The morning run:** ticks from the planner go to n8n, n8n computes the plan, the script adds missing tasks, moves shifted ones and removes outdated ones. My own tasks are never touched. A second run changes nothing.
+- **Bug on the first real run:** the script stumbled over a German umlaut in a Windows message. Nothing had been written yet; fixed the encoding and ran it again.
+- **Dropped the messenger bot.** The planner app on the phone covers both directions: the plan is there in the morning, ticks flow back the next day.
+- **No server for now.** Everything in the morning run starts on my PC, so AWS would add cost and nothing else. It stays on the road for the first workflow that has to run while the PC is off.
+
+**Next up:** subjects without a deadline never make it into the plan yet; they get a fixed daily slot.
 
 ## 2026-12-08 (Tue) · Start
 
